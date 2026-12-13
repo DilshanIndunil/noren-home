@@ -1,0 +1,698 @@
+@import "tailwindcss";
+
+:root {
+  --ink: #151311;
+  --ink-90: rgba(21, 19, 17, 0.9);
+  --ink-60: rgba(21, 19, 17, 0.6);
+  --ink-40: rgba(21, 19, 17, 0.4);
+  --ink-24: rgba(21, 19, 17, 0.24);
+  --ink-20: rgba(21, 19, 17, 0.2);
+  --ink-10: rgba(21, 19, 17, 0.1);
+  --espresso: #2e2824;
+  --espresso-deep: #1f1a17;
+  --espresso-footer: #241f1c;
+  --espresso-mid: #3d3631;
+  --espresso-hover: #4a423c;
+  --white: #ffffff;
+  --white-90: rgba(255, 255, 255, 0.9);
+  --white-85: rgba(255, 255, 255, 0.85);
+  --white-78: rgba(255, 255, 255, 0.78);
+  --white-66: rgba(255, 255, 255, 0.66);
+  --white-32: rgba(255, 255, 255, 0.32);
+  --white-18: rgba(255, 255, 255, 0.18);
+  --white-14: rgba(255, 255, 255, 0.14);
+  --white-10: rgba(255, 255, 255, 0.1);
+  --surface: #f4f2ef;
+  --surface-alt: #f1ede7;
+  --surface-warm: #ece6de;
+  --surface-mid: #eeeae5;
+  --muted: #6f6962;
+  --accent-green: #3e7b57;
+  --accent-terracotta: #dc3f1c;
+  --accent-error: #b53d33;
+  /* Exact Framer Motion critically-damped spring (bounce: 0) easing curve */
+  --spring-zero: linear(
+    0 0%,
+    0.0234 2.5%,
+    0.0805 5%,
+    0.1562 7.5%,
+    0.2404 10%,
+    0.3681 14%,
+    0.4867 17.7%,
+    0.5904 21.5%,
+    0.6777 25.3%,
+    0.7492 29.1%,
+    0.8066 32.9%,
+    0.852 36.7%,
+    0.8874 40.5%,
+    0.9148 44.3%,
+    0.9359 48.1%,
+    0.952 51.9%,
+    0.9641 55.7%,
+    0.9758 60.8%,
+    0.9853 67.1%,
+    0.992 74.7%,
+    0.9965 84.8%,
+    1 100%
+  );
+}
+
+@layer base {
+  html {
+    background-color: var(--white);
+    color: var(--ink);
+    font-family: var(--font-outfit), system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--white);
+    color: var(--ink);
+    font-family: var(--font-outfit), system-ui, -apple-system, sans-serif;
+    margin: 0;
+    padding: 0;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--font-lexend), system-ui, -apple-system, sans-serif;
+  }
+
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+
+  a,
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* ============================================================
+   BEETLE PRO / NOREN HOME VERBATIM MOTION & HOVER KEYFRAMES
+   ============================================================ */
+
+/* Route page-in fade (opacity only so sticky header never breaks) */
+@keyframes norenPageIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes heroFadeUp {
+  0% {
+    opacity: 0.001;
+    transform: translate3d(0, 24px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes heroPendantDrop {
+  0% {
+    opacity: 0.001;
+    transform: translate3d(0, -60px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes heroPendantSway {
+  0% {
+    transform: rotate(-1.1deg);
+  }
+  100% {
+    transform: rotate(1.4deg);
+  }
+}
+
+@keyframes heroChairSlide {
+  0% {
+    opacity: 0.001;
+    transform: translate3d(40px, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes hotspotPulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.92;
+  }
+  100% {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+}
+
+@keyframes submitArrowNudge {
+  0%,
+  20%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  45% {
+    transform: translate3d(4px, 0, 0);
+  }
+  65% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Verbatim vestra-bag-pop & vestra-wl-pop keyframes */
+@keyframes badgePop {
+  0% {
+    transform: scale(1);
+  }
+  30% {
+    transform: scale(1.45);
+  }
+  60% {
+    transform: scale(0.92);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Verbatim nw-search-in dropdown entrance */
+@keyframes searchPanelIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Verbatim vestra-promo-in & vestra-promo-rise */
+@keyframes modalScrimIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes promoRiseIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes drawerSlideIn {
+  from {
+    transform: translate3d(100%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes mobileMenuDrop {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@layer components {
+  .page-arrival {
+    animation: norenPageIn 0.3s ease both;
+  }
+
+  /* Hero mount choreography (verbatim BeetlePro timings & exact bounce:0 spring) */
+  .hero-content-enter {
+    animation: heroFadeUp 0.8s var(--spring-zero) 0.1s both;
+  }
+
+  .hero-minis-enter {
+    animation: heroFadeUp 0.8s var(--spring-zero) 0.45s both;
+  }
+
+  .hero-pendant-drop {
+    animation: heroPendantDrop 1s cubic-bezier(0.22, 1.15, 0.36, 1) 0.1s both;
+    transform-origin: 50% 0%;
+  }
+
+  .hero-pendant-sway {
+    transform-origin: 50% 0%;
+    animation: heroPendantSway 3.6s cubic-bezier(0.45, 0, 0.55, 1) 0s infinite alternate;
+    will-change: transform;
+  }
+
+  .hero-chair-enter {
+    animation: heroChairSlide 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+  }
+
+  /* Seamless studio-edge blend masks (unprefixed for LightningCSS) */
+  .hero-chair-mask {
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 52%, #000 68%, transparent 98%);
+  }
+
+  .hero-pendant-mask {
+    mask-image: linear-gradient(to bottom, #000 72%, transparent 98%);
+  }
+
+  /* Badge / Heart pop */
+  .badge-pop {
+    animation: badgePop 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  /* Search dropdown, Promo modal, Cart drawer, Mobile drawer entrances */
+  .search-panel-in {
+    animation: searchPanelIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .modal-scrim-in {
+    animation: modalScrimIn 0.28s ease both;
+  }
+
+  .promo-rise-in {
+    animation: promoRiseIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .drawer-slide-in {
+    animation: drawerSlideIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .mobile-menu-in {
+    animation: mobileMenuDrop 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  /* Scroll-triggered reveals (SSR visible by default, armed only when JS adds .noren-js) */
+  /* Home spring reveal: Q = { type: spring, duration: 0.7s, bounce: 0 }, y: 24 -> 0 */
+  html.noren-js .reveal-up:not(.is-visible) {
+    opacity: 0.001;
+    transform: translate3d(0, 24px, 0);
+  }
+
+  .reveal-up {
+    transition:
+      opacity 0.7s var(--spring-zero),
+      transform 0.7s var(--spring-zero);
+  }
+
+  /* Inner pages tween reveal: Z = { type: tween, duration: 0.6s, ease: [0.44, 0, 0.56, 1] }, y: 24 -> 0 */
+  html.noren-js .reveal-up-inner:not(.is-visible) {
+    opacity: 0.001;
+    transform: translate3d(0, 24px, 0);
+  }
+
+  .reveal-up-inner {
+    transition:
+      opacity 0.6s cubic-bezier(0.44, 0, 0.56, 1),
+      transform 0.6s cubic-bezier(0.44, 0, 0.56, 1);
+  }
+
+  /* Editorial Photo settle: Yc = { duration: 0.9s, ease: [0.22, 1, 0.36, 1] }, scale: 1.04 -> 1 */
+  html.noren-js .reveal-scale-down:not(.is-visible) {
+    opacity: 0.001;
+    transform: scale(1.04);
+  }
+
+  .reveal-scale-down {
+    transition:
+      opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Shop-the-Look Room reveal: nl = { type: spring, duration: 0.9s, bounce: 0 }, scale: 0.98 -> 1 */
+  html.noren-js .reveal-scale-up:not(.is-visible) {
+    opacity: 0.001;
+    transform: scale(0.98);
+  }
+
+  .reveal-scale-up {
+    transition:
+      opacity 0.9s var(--spring-zero),
+      transform 0.9s var(--spring-zero);
+  }
+
+  /* Hotspots spring pop-in: al = { bounce: 0.25, delay: 0.35s, duration: 0.5s }, scale: 0.4 -> 1 */
+  html.noren-js .reveal-hotspot:not(.is-visible) .hotspot-pin {
+    opacity: 0.001;
+    transform: scale(0.4);
+  }
+
+  .reveal-hotspot .hotspot-pin {
+    transition:
+      opacity 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.35s,
+      transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.35s;
+  }
+
+  .reveal-hotspot.is-visible .hotspot-pin {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .is-visible {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  /* Signature BeetlePro / Noren Button (0.35s spring + diagonal arrow rotate 45deg) */
+  .noren-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-radius: 999px;
+    font-family: var(--font-outfit), sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    text-decoration: none;
+    transition:
+      background-color 0.35s cubic-bezier(0.25, 1, 0.5, 1),
+      color 0.35s cubic-bezier(0.25, 1, 0.5, 1),
+      border-color 0.35s cubic-bezier(0.25, 1, 0.5, 1),
+      transform 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+
+  .noren-btn .btn-arrow {
+    transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+
+  .noren-btn:hover .btn-arrow {
+    transform: rotate(45deg);
+  }
+
+  .noren-btn-primary {
+    background-color: var(--ink);
+    color: var(--white);
+    height: 44px;
+    padding: 0 22px;
+  }
+
+  .noren-btn-primary:hover {
+    background-color: var(--espresso);
+  }
+
+  .noren-btn-secondary {
+    background-color: transparent;
+    color: var(--ink);
+    border: 1px solid var(--ink-10);
+    height: 44px;
+    padding: 0 22px;
+  }
+
+  .noren-btn-secondary:hover {
+    background-color: var(--surface);
+  }
+
+  .noren-btn-on-media {
+    background-color: var(--white);
+    color: var(--ink);
+    height: 40px;
+    padding: 0 20px;
+  }
+
+  .noren-btn-on-media:hover {
+    background-color: var(--surface);
+  }
+
+  /* Product Card dual-image crossfade (0.55s) + Quick Add pill reveal (0.45s bounce 0.25) */
+  .product-card .hover-photo {
+    opacity: 0;
+    transform: scale(1);
+    transition:
+      opacity 0.55s cubic-bezier(0.44, 0, 0.56, 1),
+      transform 0.55s cubic-bezier(0.44, 0, 0.56, 1);
+  }
+
+  .product-card:hover .hover-photo {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+
+  .product-card .quick-add-pill {
+    bottom: 4px;
+    opacity: 0;
+    pointer-events: none;
+    transition:
+      bottom 0.45s cubic-bezier(0.34, 1.38, 0.64, 1),
+      opacity 0.35s cubic-bezier(0.44, 0, 0.56, 1),
+      background-color 0.25s ease;
+  }
+
+  .product-card:hover .quick-add-pill,
+  .product-card:focus-within .quick-add-pill {
+    bottom: 12px;
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .product-card .quick-add-pill:hover {
+    background-color: var(--espresso);
+  }
+
+  /* Category Card hover: image scale 1.06 + arrow pill fills ink & rotates 45deg (0.5s bounce 0.28) */
+  .category-card .cat-img {
+    transform: scale(1);
+    transition: transform 0.5s cubic-bezier(0.28, 1.28, 0.5, 1);
+  }
+
+  .category-card:hover .cat-img {
+    transform: scale(1.06);
+  }
+
+  .category-card .cat-arrow-btn {
+    background-color: var(--white);
+    color: var(--ink);
+    transition:
+      background-color 0.35s cubic-bezier(0.25, 1, 0.5, 1),
+      color 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+
+  .category-card:hover .cat-arrow-btn {
+    background-color: var(--ink);
+    color: var(--white);
+  }
+
+  .category-card .cat-arrow-icon {
+    transition: transform 0.5s cubic-bezier(0.28, 1.28, 0.5, 1);
+  }
+
+  .category-card:hover .cat-arrow-icon {
+    transform: rotate(45deg);
+  }
+
+  /* Offer Banner hover: image scale 1.04 (0.45s spring) + button shifts to surface */
+  .offer-banner .offer-img {
+    transform: scale(1);
+    transition: transform 0.45s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+
+  .offer-banner:hover .offer-img {
+    transform: scale(1.04);
+  }
+
+  .offer-banner .offer-cta {
+    background-color: var(--white);
+    transition: background-color 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+
+  .offer-banner:hover .offer-cta {
+    background-color: var(--surface);
+  }
+
+  /* Pick Card hover: scale 1.05 (0.4s bounce 0.2) */
+  .pick-card .pick-img {
+    transform: scale(1);
+    transition: transform 0.4s cubic-bezier(0.28, 1.22, 0.5, 1);
+  }
+
+  .pick-card:hover .pick-img {
+    transform: scale(1.05);
+  }
+
+  /* Mini Product Card hover: thumb scale 1.08 (0.4s bounce 0.2) */
+  .mini-card .mini-thumb {
+    transform: scale(1);
+    transition: transform 0.4s cubic-bezier(0.28, 1.22, 0.5, 1);
+  }
+
+  .mini-card:hover .mini-thumb {
+    transform: scale(1.08);
+  }
+
+  /* Journal Card hover: scale 1.06 + arrow rotate 45 (0.5s bounce 0.28) */
+  .journal-card .journal-img {
+    transform: scale(1);
+    transition: transform 0.5s cubic-bezier(0.28, 1.28, 0.5, 1);
+  }
+
+  .journal-card:hover .journal-img {
+    transform: scale(1.06);
+  }
+
+  .journal-card .journal-arrow {
+    transition: transform 0.5s cubic-bezier(0.28, 1.28, 0.5, 1);
+  }
+
+  .journal-card:hover .journal-arrow {
+    transform: rotate(45deg);
+  }
+
+  /* Collection link arrow rotate 45 + image scale 1.06 (0.5s bounce 0.28) */
+  .collection-item .col-img {
+    transform: scale(1);
+    transition: transform 0.5s cubic-bezier(0.28, 1.28, 0.5, 1);
+  }
+
+  .collection-item:hover .col-img {
+    transform: scale(1.06);
+  }
+
+  .collection-item .col-arrow {
+    transition: transform 0.5s cubic-bezier(0.28, 1.28, 0.5, 1);
+  }
+
+  .collection-item:hover .col-arrow {
+    transform: rotate(45deg);
+  }
+
+  /* Hotspot pulse (2.2s ease-out scale 1 -> 1.7) + disc scale 1.1 + popover fade */
+  .hotspot-pulse-ring {
+    animation: hotspotPulse 2.2s cubic-bezier(0, 0, 0.58, 1) infinite;
+  }
+
+  .hotspot-wrap .hotspot-disc {
+    transform: scale(1);
+    transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+
+  .hotspot-wrap:hover .hotspot-disc,
+  .hotspot-wrap[data-active="true"] .hotspot-disc {
+    transform: scale(1.1);
+  }
+
+  .hotspot-wrap .hotspot-popover {
+    opacity: 0;
+    pointer-events: none;
+    transform: translate3d(0, 6px, 0);
+    transition:
+      opacity 0.35s cubic-bezier(0.25, 1, 0.5, 1),
+      transform 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+
+  .hotspot-wrap:hover .hotspot-popover,
+  .hotspot-wrap[data-active="true"] .hotspot-popover {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translate3d(0, 0, 0);
+  }
+
+  /* Nav & Footer Link transitions (0.25s cubic-bezier(0.44,0,0.56,1)) */
+  .nav-link {
+    color: var(--ink);
+    transition: color 0.25s cubic-bezier(0.44, 0, 0.56, 1);
+  }
+
+  .nav-link:hover {
+    color: var(--muted);
+  }
+
+  .footer-link {
+    color: var(--white-66);
+    transition: color 0.25s cubic-bezier(0.44, 0, 0.56, 1);
+  }
+
+  .footer-link:hover {
+    color: var(--white);
+  }
+
+  .social-pill {
+    background-color: var(--white-10);
+    color: var(--white);
+    transition:
+      background-color 0.25s cubic-bezier(0.44, 0, 0.56, 1),
+      color 0.25s cubic-bezier(0.44, 0, 0.56, 1);
+  }
+
+  .social-pill:hover {
+    background-color: var(--white);
+    color: var(--ink);
+  }
+
+  /* Submit button hover arrow bounce */
+  .submit-nudge-btn:hover .submit-arrow {
+    animation: submitArrowNudge 1.6s cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
+  }
+
+  /* Hide scrollbars cleanly on horizontal tracks */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  /* Backdrop blur modal overlay (unprefixed for LightningCSS) */
+  .modal-scrim {
+    background-color: rgba(21, 19, 17, 0.42);
+    backdrop-filter: blur(8px);
+  }
+
+  /* Reduced motion accessibility */
+  @media (prefers-reduced-motion: reduce) {
+    .page-arrival,
+    .hero-content-enter,
+    .hero-minis-enter,
+    .hero-pendant-drop,
+    .hero-pendant-sway,
+    .hero-chair-enter,
+    .hotspot-pulse-ring,
+    .badge-pop,
+    .search-panel-in,
+    .modal-scrim-in,
+    .promo-rise-in,
+    .drawer-slide-in,
+    .mobile-menu-in {
+      animation: none !important;
+    }
+
+    html.noren-js .reveal-up,
+    html.noren-js .reveal-up-inner,
+    html.noren-js .reveal-scale-down,
+    html.noren-js .reveal-scale-up,
+    html.noren-js .reveal-hotspot {
+      opacity: 1 !important;
+      transform: none !important;
+      transition: none !important;
+    }
+  }
+}
